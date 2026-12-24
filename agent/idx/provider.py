@@ -48,6 +48,8 @@ class ChatProvider:
 
     def account(self, body, stats, reserve):
         usage = body.get("usage") or {}
+        if not isinstance(usage, dict) or type(usage.get("total_tokens", 0)) is not int:
+            raise ValueError("Invalid usage metadata")
         stats["tokens"] += usage.get("total_tokens", 0)
 
     async def propose(self, text, state, inventory, feedback, mode, stats):
@@ -79,6 +81,8 @@ class ChatProvider:
         response = await self.client.post(self.url, json=payload, headers=self.headers, timeout=12)
         response.raise_for_status()
         body = response.json()
+        if not isinstance(body, dict):
+            raise TypeError("Invalid model response")
         self.account(body, stats, reserve)
         msg = body["choices"][0]["message"]
         if mode == "A":

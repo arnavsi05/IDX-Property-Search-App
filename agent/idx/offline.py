@@ -71,7 +71,7 @@ def parse(text: str, state: State, inventory: dict):
         return clarify("location")
     if m := re.search(r"(?:zip(?: code)?\s*|in |^)(\d{5})\b(?!\s*(?:sq|square))", s):
         hard["zipcode"] = m[1]
-    if re.search(r"\b(remove|drop|forget|clear|no longer|no minimum|any)\b", s):
+    if re.search(r"\b(remove|drop|forget|clear|no longer|no minimum)\b", s):
         for pattern, key in [
             ("sq|square|size", "Sqft"),
             ("price|budget", "Price"),

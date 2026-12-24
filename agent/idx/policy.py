@@ -27,9 +27,7 @@ FIELDS = {
     "minYear": "built|year|construction",
     "maxYear": "built|year|construction",
 }
-REMOVAL = (
-    r"\b(remove|drop|clear|forget|ignore|without|any|no longer|don't need|no minimum|no maximum)\b"
-)
+REMOVAL = r"\b(remove|drop|clear|forget|ignore|no longer|don't need|no minimum|no maximum)\b"
 
 
 class NeedsInput(Exception):

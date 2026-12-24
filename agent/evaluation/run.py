@@ -58,7 +58,7 @@ def score(case, answers, matches, ids, ms):
         failure = "total"
     elif expected and actual != top:
         failure = "ranking" if valid == len(top) else "results"
-    elif reason == "details" and actual != ["SYN000004"]:
+    elif reason == "details" and actual != [case["expected_id"]]:
         failure = "details"
     elif not expected and reason != "details" and actual:
         failure = "unexpected_rows"

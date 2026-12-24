@@ -84,3 +84,8 @@ def test_preference():
 def test_contradiction():
     with pytest.raises(NeedsInput, match="contradiction"):
         apply("I want a house under $300,000 but above $500,000.")
+
+
+def test_any_does_not_clear_filters():
+    state = apply("Find homes with a garage in Detroit")
+    assert apply("Any with garages and at least two baths?", state).hard.garage is True

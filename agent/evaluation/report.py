@@ -98,7 +98,7 @@ def report(data):
             new = sum(r[key] for r in final)
             relative = f"{100 * (new - old) / old:+.1f}%" if old else "undefined (zero baseline)"
             lines.append(
-                f"- {mode} to final, {key}: {old} to {new} of {n}, {(new - old) * 100 / n:+.1f} pp, relative change {relative}."
+                f"- From {mode} to final, {key} changed from {old} to {new} of {n}, {(new - old) * 100 / n:+.1f} pp, relative change {relative}."
             )
     lines += ["", "## Final failures", ""]
     for kind, count in Counter(r["failure"] for r in final if r["failure"]).most_common():

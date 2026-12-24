@@ -1,5 +1,5 @@
 {"id":"dev-01","category":"dev","turns":["Where are your available locations?"],"reason":"filters"}
-{"id":"dev-02","category":"dev","turns":["Get details about SYN000004"],"reason":"details"}
+{"id":"dev-02","category":"dev","turns":["Get details about SYN000004"],"reason":"details","expected_id":"SYN000004"}
 {"id":"dev-03","category":"dev","turns":["I need properties built in 1998 with 3 bathrooms and a garage"],"reason":"results","expected":{"hard":{"minYear":1998,"maxYear":1998,"baths":3,"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
 {"id":"dev-04","category":"dev","turns":["Less than 700 square feet, newer preferred"],"reason":"results","expected":{"hard":{"maxSqft":699},"prefer":["newer"],"preferCity":null,"unverified":[]}}
 {"id":"dev-05","category":"dev","turns":["Houses with 20 bedrooms and 40 baths"],"reason":"empty","expected":{"hard":{"propertyType":"House","beds":20,"baths":40},"prefer":[],"preferCity":null,"unverified":[]}}

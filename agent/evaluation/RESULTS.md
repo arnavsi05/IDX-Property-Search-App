@@ -23,14 +23,14 @@ IDs outside snapshot | 0 | 0 | 0 | 0 | 0
 Final success Wilson 95% interval 91.7% to 97.6%.
 This interval describes a sample of this size under independent sampling. The authored scenarios are not a random sample of users.
 
-- A to final, success: 191 to 191 of 200, +0.0 pp, relative change +0.0%.
-- A to final, unrecovered: 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
-- B to final, success: 191 to 191 of 200, +0.0 pp, relative change +0.0%.
-- B to final, unrecovered: 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
-- no_rank to final, success: 165 to 191 of 200, +13.0 pp, relative change +15.8%.
-- no_rank to final, unrecovered: 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
-- no_verify to final, success: 191 to 191 of 200, +0.0 pp, relative change +0.0%.
-- no_verify to final, unrecovered: 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
+- From A to final, success changed from 191 to 191 of 200, +0.0 pp, relative change +0.0%.
+- From A to final, unrecovered changed from 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
+- From B to final, success changed from 191 to 191 of 200, +0.0 pp, relative change +0.0%.
+- From B to final, unrecovered changed from 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
+- From no_rank to final, success changed from 165 to 191 of 200, +13.0 pp, relative change +15.8%.
+- From no_rank to final, unrecovered changed from 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
+- From no_verify to final, success changed from 191 to 191 of 200, +0.0 pp, relative change +0.0%.
+- From no_verify to final, unrecovered changed from 0 to 0 of 200, +0.0 pp, relative change undefined (zero baseline).
 
 ## Final failures
 
