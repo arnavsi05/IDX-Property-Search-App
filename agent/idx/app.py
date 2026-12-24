@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import secrets
 from contextlib import asynccontextmanager
 from time import monotonic
@@ -12,6 +13,7 @@ from fastapi.responses import JSONResponse
 from .backend import Backend, inventory
 from .engine import Engine
 from .offline import Offline
+from .provider import ChatProvider
 from .schema import Query, State
 
 logging.basicConfig(level=logging.INFO)
@@ -22,7 +24,9 @@ BASE = "http://127.0.0.1:5051"
 @asynccontextmanager
 async def lifespan(app):
     async with httpx.AsyncClient(base_url=BASE, timeout=3, trust_env=False) as client:
-        app.state.engine = Engine(Offline(), Backend(client), await inventory(client))
+        providers = {"offline": Offline, "local": lambda: ChatProvider(client)}
+        provider = providers[os.getenv("IDX_PROVIDER", "offline")]()
+        app.state.engine = Engine(provider, Backend(client), await inventory(client))
         app.state.sessions = {}
         yield
 

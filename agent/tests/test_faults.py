@@ -121,3 +121,29 @@ def test_ignore_unrequested_budget_change():
         prior=prior,
     )
     assert result["action"] == "clarify" and result["state"] == prior.model_dump()
+
+
+def test_tool_budget(monkeypatch):
+    monkeypatch.setenv("IDX_TOOL_CALLS", "1")
+    result, _ = exercise([OK], [503])
+    assert result["stats"]["errors"] == ["tool_budget"] and result["stats"]["tools"] == 1
+
+
+def test_model_budget(monkeypatch):
+    monkeypatch.setenv("IDX_MODEL_CALLS", "2")
+    result, _ = exercise(
+        [{"name": "bad", "arguments": {}}, {"name": "worse", "arguments": {}}, OK], []
+    )
+    assert result["stats"]["models"] == 2 and result["action"] == "error"
+
+
+def test_timeout_preserves_prior():
+    class Slow(Script):
+        async def propose(self, *args):
+            await asyncio.sleep(1)
+
+    agent = Engine(Slow([]), None, CAT)
+    agent.deadline = 0.01
+    prior = State(hard={"beds": 4})
+    answer = asyncio.run(agent.run("in Detroit", prior))
+    assert answer["action"] == "error" and answer["state"] == prior.model_dump()

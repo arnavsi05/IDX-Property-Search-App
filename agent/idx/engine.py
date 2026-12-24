@@ -102,7 +102,7 @@ class Engine:
         attempts = 1 if mode in ("A", "B", "no_recovery") else self.model_limit
         for i in range(attempts):
             stats["models"] += 1
-            if i:
+            if i and feedback and "error" in feedback:
                 stats["retries"] += 1
             try:
                 raw = await self.provider.propose(

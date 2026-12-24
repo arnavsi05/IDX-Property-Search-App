@@ -31,28 +31,27 @@ class BudgetExceeded(Exception):
     pass
 
 
-class Paid:
-    def __init__(self, client: httpx.AsyncClient, limit: float):
-        self.name = os.environ["IDX_MODEL"]
-        self.url = os.environ["IDX_COMPLETIONS_URL"]
-        if not self.url.startswith("https://"):
-            raise ValueError("HTTPS required")
+class ChatProvider:
+    """The interactive service can use an unmetered process on loopback only."""
+
+    def __init__(self, client: httpx.AsyncClient):
         self.client = client
-        self.remaining = limit
-        self.prices = [float(os.environ[k]) for k in ("IDX_INPUT_PER_M", "IDX_OUTPUT_PER_M")]
-        self.context = int(os.environ["IDX_CONTEXT_TOKENS"])
-        if self.context < 1024 or not all(
-            math.isfinite(p) and p > 0 for p in [limit, *self.prices]
-        ):
-            raise ValueError("Positive finite budget and prices required")
+        self.name = os.environ["IDX_MODEL"]
+        port = int(os.getenv("IDX_LOCAL_PORT", "8080"))
+        if not 1 <= port <= 65535 or not self.name:
+            raise ValueError("Configure IDX_MODEL and IDX_LOCAL_PORT")
+        self.url = f"http://127.0.0.1:{port}/v1/chat/completions"
+        self.headers = {}
+
+    def reserve(self):
+        return 0
+
+    def account(self, body, stats, reserve):
+        usage = body.get("usage") or {}
+        stats["tokens"] += usage.get("total_tokens", 0)
 
     async def propose(self, text, state, inventory, feedback, mode, stats):
-        # Reserve worst case against configured context ceiling before each call.
-        # Failed or unmetered requests keep the reservation.
-        reserve = (self.context * self.prices[0] + 512 * self.prices[1]) / 1e6
-        if self.remaining < reserve:
-            raise BudgetExceeded()
-        self.remaining -= reserve
+        reserve = self.reserve()
         prompt = PROMPT
         payload = {"model": self.name, "temperature": 0, "max_completion_tokens": 512}
         if mode == "A":
@@ -77,11 +76,47 @@ class Paid:
                 ),
             },
         ]
-        response = await self.client.post(
-            self.url, json=payload, headers={"Authorization": "Bearer " + os.environ["IDX_API_KEY"]}
-        )
+        response = await self.client.post(self.url, json=payload, headers=self.headers, timeout=12)
         response.raise_for_status()
         body = response.json()
+        self.account(body, stats, reserve)
+        msg = body["choices"][0]["message"]
+        if mode == "A":
+            return json.loads(msg["content"])
+        (call,) = msg["tool_calls"]
+        return {
+            "name": call["function"]["name"],
+            "arguments": json.loads(call["function"]["arguments"]),
+        }
+
+
+class Paid(ChatProvider):
+    def __init__(self, client: httpx.AsyncClient, limit: float):
+        self.name = os.environ["IDX_MODEL"]
+        self.url = os.environ["IDX_COMPLETIONS_URL"]
+        if not self.url.startswith("https://"):
+            raise ValueError("HTTPS required")
+        self.client = client
+        self.remaining = limit
+        self.prices = [float(os.environ[k]) for k in ("IDX_INPUT_PER_M", "IDX_OUTPUT_PER_M")]
+        self.context = int(os.environ["IDX_CONTEXT_TOKENS"])
+        if self.context < 1024 or not all(
+            math.isfinite(p) and p > 0 for p in [limit, *self.prices]
+        ):
+            raise ValueError("Positive finite budget and prices required")
+
+        self.headers = {"Authorization": "Bearer " + os.environ["IDX_API_KEY"]}
+
+    def reserve(self):
+        # Reserve worst case against configured context ceiling before each call.
+        # Failed or unmetered requests keep the reservation.
+        reserve = (self.context * self.prices[0] + 512 * self.prices[1]) / 1e6
+        if self.remaining < reserve:
+            raise BudgetExceeded()
+        self.remaining -= reserve
+        return reserve
+
+    def account(self, body, stats, reserve):
         usage = body["usage"]
         counts = [usage["prompt_tokens"], usage["completion_tokens"]]
         if any(type(n) is not int or n < 0 for n in counts):
@@ -92,11 +127,3 @@ class Paid:
         self.remaining += reserve - cost
         stats["tokens"] += sum(counts)
         stats["usd"] += cost
-        msg = body["choices"][0]["message"]
-        if mode == "A":
-            return json.loads(msg["content"])
-        (call,) = msg["tool_calls"]
-        return {
-            "name": call["function"]["name"],
-            "arguments": json.loads(call["function"]["arguments"]),
-        }

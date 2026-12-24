@@ -60,7 +60,7 @@ export default function AssistantPage() {
   }
   return (
     <main className="assistant page">
-      <div className="demo-label">Michigan &nbsp; / &nbsp; Synthetic listings &nbsp; / &nbsp; Offline rules</div>
+      <div className="demo-label">Michigan &nbsp; / &nbsp; Synthetic listings &nbsp; / &nbsp; {answer?.stats?.model === 'offline-rules-v1' ? 'Offline rules' : 'Local search'}</div>
       <h1>Find your next home</h1>
       <form onSubmit={submit}>
         <label htmlFor="request">{session ? "Refine this search" : "Describe what matters to you"}</label>
