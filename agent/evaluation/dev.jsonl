@@ -1,0 +1,10 @@
+{"id":"dev-01","category":"dev","turns":["Where are your available locations?"],"reason":"filters"}
+{"id":"dev-02","category":"dev","turns":["Get details about SYN000004"],"reason":"details"}
+{"id":"dev-03","category":"dev","turns":["I need properties built in 1998 with 3 bathrooms and a garage"],"reason":"results","expected":{"hard":{"minYear":1998,"maxYear":1998,"baths":3,"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"dev-04","category":"dev","turns":["Less than 700 square feet, newer preferred"],"reason":"results","expected":{"hard":{"maxSqft":699},"prefer":["newer"],"preferCity":null,"unverified":[]}}
+{"id":"dev-05","category":"dev","turns":["Houses with 20 bedrooms and 40 baths"],"reason":"empty","expected":{"hard":{"propertyType":"House","beds":20,"baths":40},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"dev-06","category":"dev","turns":["Do you have listings in Boston?"],"reason":"location"}
+{"id":"dev-07","category":"dev","turns":["Find a townhouse with solar panels"],"reason":"unsupported"}
+{"id":"dev-08","category":"dev","turns":["I can't decide on a budget"],"reason":"ambiguous"}
+{"id":"dev-09","category":"dev","turns":["Only show places with at least 1.5 baths in 49007"],"reason":"results","expected":{"hard":{"baths":1.5,"zipcode":"49007"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"dev-10","category":"dev","turns":["Troy three-bedroom homes with a garage, sorted by lowest price"],"reason":"results","expected":{"hard":{"city":"Troy","beds":3,"garage":true},"prefer":["cheaper"],"preferCity":null,"unverified":[]}}
