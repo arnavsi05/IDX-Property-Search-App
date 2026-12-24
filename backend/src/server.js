@@ -46,6 +46,8 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+if (pool.synthetic) require("./demo-ui")(app);
+
 app.listen(PORT, pool.synthetic ? "127.0.0.1" : undefined, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
