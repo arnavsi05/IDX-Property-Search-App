@@ -1,7 +1,76 @@
 # IDX Property Search
 
-A Zillow/Redfin-style property search application backed by real MLS data: a searchable, filterable, sortable listings page with pagination; a property detail page with a photo gallery, map, and open house schedule; favorites; and a REST API in front of a MySQL database of ~53,000 property listings.
+The original application uses React, Express and MySQL for listings, filters, details, open houses and favorites. This branch adds a natural-language assistant with a FastAPI tool loop, a read-only synthetic demo, deterministic verification and an evaluation harness. **All new measurements use 53,000 generated Michigan listings and an offline rule-based provider.** No proprietary data or paid model is required.
 
+[Browser walkthrough](docs/walkthrough.webm) · [Mobile follow-up](docs/follow-up.png) · [Architecture and API](docs/AGENT.md) · [Evaluation protocol](agent/evaluation/README.md) · [Measured results](agent/evaluation/RESULTS.md) | [Interview guide](docs/INTERVIEW.md)
+
+![Synthetic Ann Arbor search in the local React application](docs/search.png)
+
+## Start the synthetic application
+
+Use Node.js 24, npm, Python 3.13 and [uv](https://docs.astral.sh/uv/). Start in this repository's root. On Windows, use `npm.cmd` if PowerShell blocks npm scripts. These commands work on a fresh checkout. Install with a clean working tree because `npm ci` replaces local dependency folders.
+
+```sh
+npm ci --prefix backend
+npm ci --prefix frontend
+cd frontend
+node build-demo.js
+cd ../agent
+uv sync --frozen --python 3.13
+cd ..
+npm --prefix backend run seed
+npm --prefix backend run demo
+```
+
+SQLite is embedded. The seed creates or replaces only the demo tables in `database/synthetic.sqlite` and builds a measured index. Stop the demo before reseeding. The Express process opens the file read-only on 127.0.0.1 port 5051. No Docker daemon, credentials, SQL imports or separate database process are needed.
+
+In a second terminal from the repository root, run the following commands.
+
+```sh
+cd agent
+uv run python -m uvicorn idx.app:app --host 127.0.0.1 --port 5052 --no-access-log
+```
+
+Open [the local assistant](http://127.0.0.1:5051/assistant). The default provider is offline. [Model settings](docs/AGENT.md#model-settings) explain how to use a locally hosted tool model. See [agent/.env.example](agent/.env.example) for all environment variables.
+
+1. Try “Three-bedroom houses in Ann Arbor under $550,000 with two baths and a garage.”
+2. Follow up with “Find me something similar but $50,000 cheaper.” Check the new maximum and retained requirements.
+3. Start a new search. Try “Under $300000 but above $500000” and then “At least 40000 square feet.” The first asks for clarification. The second asks permission to change the criteria.
+4. Run `uv run python -m idx.demo` from `agent` to see an injected string bedroom count fail in baseline B and recover with bounded feedback.
+
+## Test and evaluate
+
+Keep the synthetic Express process running. Start in the repository root. The agent tests use an in-process FastAPI test client. CI runs without a remote inference endpoint.
+
+```sh
+npm --prefix backend test -- --runInBand --coverage
+npm --prefix frontend test -- --watchAll=false --runInBand --silent
+npm --prefix frontend run lint
+cd agent
+uv run ruff check .
+uv run ruff format --check .
+uv run python -m pytest -q
+uv run python -m evaluation.oracle
+uv run python -m evaluation.run
+uv run python -m evaluation.check
+uv run python -m evaluation.report runs/offline.json --markdown runs/report.md
+```
+
+With both services running and Google Chrome installed, refresh the screenshots with `uv run --with playwright python tests/browser_demo.py` from `agent`. For video, first run `uv run --with playwright python -m playwright install ffmpeg`, then append `--video` to the browser test. The browser test blocks nonlocal requests.
+
+The [paid evaluation command](agent/evaluation/README.md#explicit-paid-opt-in) requires a spending limit, explicit charge approval and configured rates. Leave it disabled for ordinary development.
+
+| First offline comparison | Baseline A | Baseline B | Final | Ranking disabled |
+|---|---:|---:|---:|---:|
+| Task success | 191/200 | 191/200 | 191/200 | 165/200 |
+| Exact preference order | 27/28 | 27/28 | 27/28 | 1/28 |
+| p50 / p95 ms | 19.54 / 424.37 | 20.72 / 406.69 | 20.95 / 415.36 | 13.04 / 291.39 |
+
+The offline baselines share a parser. Natural invalid-call reduction could not be estimated. See the [fault injection results and metric denominators](agent/evaluation/README.md). External review of the hand-authored labels and live LLM evaluation remain outstanding.
+
+## Original MySQL application
+
+The following reference describes the pre-existing application and an authorized local MySQL setup. The historical listing counts, image and API examples belong to that project. The original SQL dumps are excluded from Git and unused by the synthetic application. Keep the demo and any private data separate.
 
 ![Listings page screenshot](frontend/public/screenshot.png)
 
@@ -23,7 +92,7 @@ A Zillow/Redfin-style property search application backed by real MLS data: a sea
 
 ## Local Setup
 
-These steps assume a fresh machine with nothing installed yet.
+Use a separate, authorized local environment for these legacy instructions. Skip this section for the assistant.
 
 ### Prerequisites
 
@@ -107,9 +176,10 @@ The app opens at `http://localhost:3000`.
 ### Running tests
 
 ```bash
-cd backend && npm test              # Jest + Supertest, mocked DB pool
-cd frontend && npm test             # Jest + React Testing Library
-cd frontend && npm run lint         # ESLint
+npm --prefix backend run seed       # Synthetic SQLite integration fixtures
+npm --prefix backend test           # Mocked pool and SQLite integration tests
+npm --prefix frontend test          # Jest + React Testing Library
+npm --prefix frontend run lint      # ESLint
 ```
 
 ## API Reference
@@ -126,6 +196,10 @@ Database connectivity check.
 ```
 **500** if the database is unreachable.
 
+### `GET /api/properties/filters`
+
+Returns the synthetic flag, city and ZIP pairs, accepted status and type values, numeric filters, sort columns and ranking options.
+
 ### `GET /api/properties`
 
 Paginated, filtered, sortable property search.
@@ -133,14 +207,20 @@ Paginated, filtered, sortable property search.
 | Query param | Type | Notes |
 |---|---|---|
 | `city` | string | Case/whitespace-insensitive exact match |
-| `zipcode` | string | Exact match |
+| `zipcode` | string | Exact US ZIP or ZIP+4 |
 | `minPrice`, `maxPrice` | number | Inclusive range |
 | `beds` | integer | Minimum (`>=`) |
 | `baths` | number | Minimum (`>=`) |
-| `sortBy` | string | One of `L_SystemPrice`, `ListingContractDate`, `LM_Int2_3`, `L_Keyword2` |
+| `propertyType`, `excludeType` | string | House, Condo or Townhouse |
+| `status` | string | Active, Pending or Closed |
+| `minSqft`, `maxSqft` | integer | Inclusive range, 1 to 1,000,000 |
+| `minYear`, `maxYear` | integer | Inclusive built year, 1000 to 2100 |
+| `garage` | boolean | true or false |
+| `preferCity`, `prefer` | string | Exact city boost, then comma-separated newer, larger, lot, cheaper or garage |
+| `sortBy` | string | One of `YearBuilt`, `L_SystemPrice`, `ListingContractDate`, `LM_Int2_3`, `L_Keyword2` |
 | `sortOrder` | string | `ASC` or `DESC` (default `ASC`) |
 | `limit` | integer | 1–100, default 20 |
-| `offset` | integer | ≥ 0, default 0 |
+| `offset` | integer | ≥ 0, default 0, maximum 10,000,000 |
 
 **Example**
 ```
@@ -172,9 +252,9 @@ GET /api/properties?city=Portland&minPrice=300000&beds=3&sortBy=L_SystemPrice&so
 }
 ```
 
-**400 Bad Request** for invalid input, e.g.:
+Unknown or repeated filters and invalid values return **400 Bad Request**. The listing ID breaks sort ties. An explicit sort takes priority over preferences.
 ```json
-{ "error": "sortBy must be one of: L_SystemPrice, ListingContractDate, LM_Int2_3, L_Keyword2" }
+{"code":"invalid_request","error":"Invalid sortBy"}
 ```
 
 ### `GET /api/properties/:id`
@@ -222,6 +302,7 @@ Property listings (~53,000 rows).
 | `LMD_MP_Latitude`, `LMD_MP_Longitude` | Coordinates (sometimes missing or `0`) |
 | `L_Remarks` | Listing description |
 | `YearBuilt`, `LotSizeAcres` | Additional detail-page fields |
+| `L_Type_`, `GarageYN`, `StandardStatus` | Property type, garage flag and normalized listing status. Check real feed vocabularies separately. |
 | `ListingContractDate` | Date listed (used for the "Newest Listed" sort) |
 
 ### `rets_openhouse`
@@ -236,7 +317,7 @@ Open house events, one-to-many with `rets_property` via `L_ListingID`.
 
 **Indexes:** see [`backend/src/db/indexes.sql`](backend/src/db/indexes.sql) for the full list and [`backend/docs/PERFORMANCE.md`](backend/docs/PERFORMANCE.md) for the `EXPLAIN` analysis behind them.
 
-## Known Issues
+## Known Issues in the original MySQL setup
 
 - The city filter's `LOWER(TRIM(L_City))` comparison (needed because the source data has inconsistent casing) prevents MySQL from using the city index — documented in [`backend/docs/PERFORMANCE.md`](backend/docs/PERFORMANCE.md), not yet fixed.
 - Image URLs (especially for sold/off-market listings) can expire over time, since they point to an external media host.
@@ -245,6 +326,5 @@ Open house events, one-to-many with `rets_property` via `L_ListingID`.
 ## Future Improvements
 
 - Deploy the app (see the project guide's Appendix B for a suggested Render/PlanetScale/Vercel path).
-- Natural-language search via the Claude API (parse a plain-English query into filter parameters).
 - An open house calendar view across all properties.
 - A normalized/generated column for city name to make that filter index-friendly without changing the API contract.

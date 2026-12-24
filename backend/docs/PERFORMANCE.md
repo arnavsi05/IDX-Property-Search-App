@@ -100,3 +100,23 @@ Work around it per-session without touching the server's global mode:
 SET SESSION sql_mode = '';
 CREATE INDEX ...;
 ```
+
+## Synthetic demo query plans
+
+The following measurements are separate from the historical MySQL examples above. Stop the demo first. From the repository root, run these commands with Node 24.
+
+```sh
+node backend/scripts/seed.js
+node backend/scripts/profile.js
+node backend/scripts/index-demo.js
+node backend/scripts/profile.js
+```
+
+The profiler runs the same count and first-page SQL built for GET /api/properties. It cycles through Ann Arbor, Novi, Detroit, Troy and Dearborn, with minimum price 300000, three or more bedrooms, ascending price, ID tie-break, limit 20 and offset zero. Ten warmups precede 100 timed count-plus-page pairs, including preparation. The same 53,000-row SQLite file is used before and after creating the index and collecting statistics. No HTTP, model time or data import is included. The benchmark is sequential, local and warm-cache.
+
+| Local Windows, Node 24.12 | p50 ms | p95 ms | EXPLAIN QUERY PLAN for Ann Arbor |
+|---|---:|---:|---|
+| No city expression index | 114.24 | 136.91 | SCAN rets_property twice, USE TEMP B-TREE FOR ORDER BY |
+| With demo_city_price and ANALYZE | 1.19 | 2.23 | SEARCH USING COVERING INDEX for count, SEARCH USING INDEX for data, no temporary sort |
+
+The indexed expression LOWER(TRIM(L_City)) matches the predicate. Price follows it for range selection and ordering. ID breaks ties. Beds is last to cover the count while preserving that order. This index costs space and write work. It targets the measured search shape only. Broad queries and custom preference orders can still scan and sort. No MySQL index or infrastructure change was made.
