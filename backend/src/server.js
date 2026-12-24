@@ -1,4 +1,4 @@
-require("dotenv").config();
+if (process.env.IDX_DEMO !== "1") require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
@@ -8,7 +8,7 @@ const propertiesRouter = require("./routes/properties");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+if (!pool.synthetic) app.use(cors());
 app.use(express.json());
 
 app.use((req, res, next) => {
@@ -16,7 +16,10 @@ app.use((req, res, next) => {
 
   res.on("finish", () => {
     const duration = Date.now() - start;
-    console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${duration}ms`);
+    console.log(JSON.stringify({
+      route: req.route?.path, status: res.statusCode, duration,
+      requestId: /^[a-f0-9]{32}$/.test(req.get("x-request-id")) ? req.get("x-request-id") : undefined,
+    }));
   });
 
   next();
@@ -33,7 +36,7 @@ app.get("/api/health", async (req, res) => {
       database: "connected",
     });
   } catch (error) {
-    console.error("Database health check failed:", error.message);
+    console.error("Database health check failed:", error.code);
 
     res.status(500).json({
       status: "error",
@@ -43,6 +46,6 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, pool.synthetic ? "127.0.0.1" : undefined, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
