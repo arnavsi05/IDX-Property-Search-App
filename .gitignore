@@ -4,3 +4,10 @@ node_modules/
 coverage/
 
 database/*.sql
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+database/*.sqlite*
+agent/runs/
+frontend/demo-build/

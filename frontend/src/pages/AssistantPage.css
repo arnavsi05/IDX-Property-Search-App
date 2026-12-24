@@ -1,0 +1,26 @@
+.assistant.page {max-width: 940px; color: #102f39; padding-bottom: 70px;}
+.assistant .demo-label {color: #167060; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.4px;}
+.assistant h1 {font-size: clamp(32px, 5vw, 48px); letter-spacing: -1.7px; margin: 12px 0 24px;}
+.assistant form {background: #113943; padding: 24px; border-radius: 16px; color: white;}
+.assistant label {font-weight: bold;}
+.assistant .request-row {display: flex; gap: 10px; margin: 12px 0;}
+.assistant input, .assistant button {font: inherit; border-radius: 9px; border: 0; padding: 14px;}
+.assistant input {min-width: 0; flex: 1;}
+.assistant button {cursor: pointer; color: #10363b; background: #7de3c3; font-weight: bold; padding-inline: 24px;}
+.assistant button:disabled {opacity: .7; cursor: default;}
+.assistant .suggestions {display: flex; gap: 6px 16px; flex-wrap: wrap;}
+.assistant .suggestions button {text-align: left; padding: 4px 0; font-size: 13px; text-decoration: underline; background: transparent; color: #d7f5ec;}
+.assistant .last-query {margin: 28px 0 8px; color: #49626b;}
+.assistant h2 {margin: 0 0 14px; font-size: 23px;}
+.assistant .constraints {display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;}
+.assistant .constraints span {border: 1px solid #bcdad1; background: #e6f4ed; border-radius: 20px; font-size: 14px; padding: 6px 12px;}
+.assistant .match {display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; background: white; text-decoration: none; color: inherit; padding: 18px; border: 1px solid #dde4e4; border-radius: 12px; margin-bottom: 10px; line-height: 1.55;}
+.assistant .match:hover {border-color: #167060;}
+.assistant .match strong {font-size: 19px;}
+.assistant .match small {color: #48646c;}
+.assistant .position {font-weight: bold; color: #167060; font-size: 18px;}
+@media(max-width: 600px) {
+  .assistant .request-row {flex-direction: column;}
+  .assistant .match {grid-template-columns: auto 1fr; gap: 8px;}
+  .assistant .match > strong {grid-column: 2;}
+}

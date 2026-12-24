@@ -1,0 +1,200 @@
+{"id":"simple-01","category":"simple","turns":["What's listed in Grand Rapids?"],"reason":"results","expected":{"hard":{"city":"Grand Rapids"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-02","category":"simple","turns":["Show everything in Novi."],"reason":"results","expected":{"hard":{"city":"Novi"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-03","category":"simple","turns":["Detroit properties, please."],"reason":"results","expected":{"hard":{"city":"Detroit"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-04","category":"simple","turns":["Looking to buy in Dearborn."],"reason":"results","expected":{"hard":{"city":"Dearborn"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-05","category":"simple","turns":["Find listings in Flint."],"reason":"results","expected":{"hard":{"city":"Flint"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-06","category":"simple","turns":["Can we browse Kalamazoo?"],"reason":"results","expected":{"hard":{"city":"Kalamazoo"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-07","category":"simple","turns":["What is on the market in Ypsilanti?"],"reason":"results","expected":{"hard":{"city":"Ypsilanti"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-08","category":"simple","turns":["Pull up Troy."],"reason":"results","expected":{"hard":{"city":"Troy"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-09","category":"simple","turns":["Homes in ZIP 48103"],"reason":"results","expected":{"hard":{"zipcode":"48103"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-10","category":"simple","turns":["Show ZIP code 49503"],"reason":"results","expected":{"hard":{"zipcode":"49503"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-11","category":"simple","turns":["Browse 48201 listings"],"reason":"results","expected":{"hard":{"zipcode":"48201"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-12","category":"simple","turns":["I can spend at most $425,000"],"reason":"results","expected":{"hard":{"maxPrice":425000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-13","category":"simple","turns":["Keep it below 260k"],"reason":"results","expected":{"hard":{"maxPrice":259999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-14","category":"simple","turns":["My budget is $390000"],"reason":"results","expected":{"hard":{"maxPrice":390000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-15","category":"simple","turns":["I have $315k or less to spend"],"reason":"results","expected":{"hard":{"maxPrice":315000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-16","category":"simple","turns":["Up to half a million dollars"],"reason":"results","expected":{"hard":{"maxPrice":500000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-17","category":"simple","turns":["Show listings above $700k"],"reason":"results","expected":{"hard":{"minPrice":700001},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-18","category":"simple","turns":["Minimum price of 180000"],"reason":"results","expected":{"hard":{"minPrice":180000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-19","category":"simple","turns":["Stay under $1.1m"],"reason":"results","expected":{"hard":{"maxPrice":1099999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-20","category":"simple","turns":["Need four bedrooms"],"reason":"results","expected":{"hard":{"beds":4},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-21","category":"simple","turns":["2+ beds, please"],"reason":"results","expected":{"hard":{"beds":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-22","category":"simple","turns":["A five-bedroom place"],"reason":"results","expected":{"hard":{"beds":5},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-23","category":"simple","turns":["Find homes with 2.5 baths"],"reason":"results","expected":{"hard":{"baths":2.5},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-24","category":"simple","turns":["At least three bathrooms"],"reason":"results","expected":{"hard":{"baths":3},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-25","category":"simple","turns":["One bedroom minimum"],"reason":"results","expected":{"hard":{"beds":1},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-26","category":"simple","turns":["I'd like a townhouse"],"reason":"results","expected":{"hard":{"propertyType":"Townhouse"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-27","category":"simple","turns":["Condos for sale"],"reason":"results","expected":{"hard":{"propertyType":"Condo"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-28","category":"simple","turns":["Only consider houses"],"reason":"results","expected":{"hard":{"propertyType":"House"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-29","category":"simple","turns":["Anything except condos"],"reason":"results","expected":{"hard":{"excludeType":"Condo"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-30","category":"simple","turns":["Garage required"],"reason":"results","expected":{"hard":{"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-31","category":"simple","turns":["I want a place without a garage"],"reason":"results","expected":{"hard":{"garage":false},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-32","category":"simple","turns":["Show active listings"],"reason":"results","expected":{"hard":{"status":"Active"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-33","category":"simple","turns":["Any pending properties?"],"reason":"results","expected":{"hard":{"status":"Pending"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-34","category":"simple","turns":["Find recently closed listings"],"reason":"results","expected":{"hard":{"status":"Closed"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-35","category":"simple","turns":["At least 1,800 square feet"],"reason":"results","expected":{"hard":{"minSqft":1800},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-36","category":"simple","turns":["Something over 2400 sqft"],"reason":"results","expected":{"hard":{"minSqft":2401},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-37","category":"simple","turns":["At most 1,400 sq ft"],"reason":"results","expected":{"hard":{"maxSqft":1400},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-38","category":"simple","turns":["Properties built before 1955"],"reason":"results","expected":{"hard":{"maxYear":1954},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-39","category":"simple","turns":["Built since 2001"],"reason":"results","expected":{"hard":{"minYear":2001},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"simple-40","category":"simple","turns":["Anything constructed after 2018?"],"reason":"results","expected":{"hard":{"minYear":2019},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-01","category":"multiple","turns":["Lansing condos with two bedrooms"],"reason":"results","expected":{"hard":{"city":"Lansing","propertyType":"Condo","beds":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-02","category":"multiple","turns":["Grand Rapids houses over 1,600 square feet"],"reason":"results","expected":{"hard":{"city":"Grand Rapids","propertyType":"House","minSqft":1601},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-03","category":"multiple","turns":["Between 125k and 310k in Flint"],"reason":"results","expected":{"hard":{"city":"Flint","minPrice":125000,"maxPrice":310000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-04","category":"multiple","turns":["2 bathrooms and at least 3 beds with a garage"],"reason":"results","expected":{"hard":{"baths":2,"beds":3,"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-05","category":"multiple","turns":["Active three-bedroom properties in Detroit"],"reason":"results","expected":{"hard":{"status":"Active","beds":3,"city":"Detroit"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-06","category":"multiple","turns":["Troy, under 800k, at least 2500 sq ft"],"reason":"results","expected":{"hard":{"city":"Troy","maxPrice":799999,"minSqft":2500},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-07","category":"multiple","turns":["Show 2 bed condos in 48197"],"reason":"results","expected":{"hard":{"beds":2,"propertyType":"Condo","zipcode":"48197"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-08","category":"multiple","turns":["Four beds in Dearborn, no condos"],"reason":"results","expected":{"hard":{"beds":4,"city":"Dearborn","excludeType":"Condo"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-09","category":"multiple","turns":["Two bathrooms, construction after 1995"],"reason":"results","expected":{"hard":{"baths":2,"minYear":1996},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-10","category":"multiple","turns":["Closed houses below $275000"],"reason":"results","expected":{"hard":{"status":"Closed","propertyType":"House","maxPrice":274999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-11","category":"multiple","turns":["What is pending in Ann Arbor?"],"reason":"results","expected":{"hard":{"status":"Pending","city":"Ann Arbor"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-12","category":"multiple","turns":["Novi townhouses built since 1990"],"reason":"results","expected":{"hard":{"city":"Novi","propertyType":"Townhouse","minYear":1990},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-13","category":"multiple","turns":["$600k max and a garage, no townhouses"],"reason":"results","expected":{"hard":{"maxPrice":600000,"garage":true,"excludeType":"Townhouse"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-14","category":"multiple","turns":["Show active condos over $215,000"],"reason":"results","expected":{"hard":{"status":"Active","propertyType":"Condo","minPrice":215001},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-15","category":"multiple","turns":["Need two beds in ZIP 48503 with a garage"],"reason":"results","expected":{"hard":{"beds":2,"zipcode":"48503","garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-16","category":"multiple","turns":["Houses in Kalamazoo without a garage"],"reason":"results","expected":{"hard":{"propertyType":"House","city":"Kalamazoo","garage":false},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-17","category":"multiple","turns":["At least 1.5 baths and up to 1700 sqft"],"reason":"results","expected":{"hard":{"baths":1.5,"maxSqft":1700},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-18","category":"multiple","turns":["Three beds in Ypsilanti for $375K or less"],"reason":"results","expected":{"hard":{"beds":3,"city":"Ypsilanti","maxPrice":375000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-19","category":"multiple","turns":["Built before 1960 in Detroit with 2 baths"],"reason":"results","expected":{"hard":{"maxYear":1959,"city":"Detroit","baths":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-20","category":"multiple","turns":["Two-bedroom townhouse, at most $550000"],"reason":"results","expected":{"hard":{"beds":2,"propertyType":"Townhouse","maxPrice":550000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-21","category":"multiple","turns":["From 350k to 750k, with 3 bedrooms and 2 bathrooms"],"reason":"results","expected":{"hard":{"minPrice":350000,"maxPrice":750000,"beds":3,"baths":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-22","category":"multiple","turns":["Show houses in 48910 built before 1980"],"reason":"results","expected":{"hard":{"propertyType":"House","zipcode":"48910","maxYear":1979},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-23","category":"multiple","turns":["Need 3000 sqft and at least four bedrooms"],"reason":"results","expected":{"hard":{"minSqft":3000,"beds":4},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-24","category":"multiple","turns":["Find a condo built after 2005 under $700000"],"reason":"results","expected":{"hard":{"propertyType":"Condo","minYear":2006,"maxPrice":699999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-25","category":"multiple","turns":["In Ann Arbor, show five beds with three baths"],"reason":"results","expected":{"hard":{"city":"Ann Arbor","beds":5,"baths":3},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-26","category":"multiple","turns":["Active listings with garages in Grand Rapids below 420k"],"reason":"results","expected":{"hard":{"status":"Active","garage":true,"city":"Grand Rapids","maxPrice":419999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-27","category":"multiple","turns":["Troy houses between $400000 and $900000"],"reason":"results","expected":{"hard":{"city":"Troy","propertyType":"House","minPrice":400000,"maxPrice":900000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-28","category":"multiple","turns":["I can go up to 320k in Lansing, 2 beds needed"],"reason":"results","expected":{"hard":{"maxPrice":320000,"city":"Lansing","beds":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-29","category":"multiple","turns":["Two baths, a garage, built in 2000"],"reason":"results","expected":{"hard":{"baths":2,"garage":true,"minYear":2000,"maxYear":2000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-30","category":"multiple","turns":["No condos, 2,100 square feet minimum"],"reason":"results","expected":{"hard":{"excludeType":"Condo","minSqft":2100},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-31","category":"multiple","turns":["Homes in 48084 priced above $350000"],"reason":"results","expected":{"hard":{"zipcode":"48084","minPrice":350001},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-32","category":"multiple","turns":["Under $190000, pre-1970 houses"],"reason":"results","expected":{"hard":{"maxPrice":189999,"maxYear":1969,"propertyType":"House"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-33","category":"multiple","turns":["Novi active houses over 2100 sq ft with garages"],"reason":"results","expected":{"hard":{"city":"Novi","status":"Active","propertyType":"House","minSqft":2101,"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-34","category":"multiple","turns":["Detroit pending condos under 250k"],"reason":"results","expected":{"hard":{"city":"Detroit","status":"Pending","propertyType":"Condo","maxPrice":249999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-35","category":"multiple","turns":["Kalamazoo homes with 4 bedrooms and 2.5 bathrooms below $550K"],"reason":"results","expected":{"hard":{"city":"Kalamazoo","beds":4,"baths":2.5,"maxPrice":549999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-36","category":"multiple","turns":["Houses built after 1975, up to $450,000, ZIP 48124"],"reason":"results","expected":{"hard":{"propertyType":"House","minYear":1976,"maxPrice":450000,"zipcode":"48124"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-37","category":"multiple","turns":["Under 1500 sq ft and less than $200,000"],"reason":"results","expected":{"hard":{"maxSqft":1499,"maxPrice":199999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-38","category":"multiple","turns":["Show me 3 BR 2 BA in Flint"],"reason":"results","expected":{"hard":{"beds":3,"baths":2,"city":"Flint"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-39","category":"multiple","turns":["In Lansing I'd like a garage but no condos and no more than $385k"],"reason":"results","expected":{"hard":{"city":"Lansing","garage":true,"excludeType":"Condo","maxPrice":385000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"multiple-40","category":"multiple","turns":["Active, 2.5 baths or more, minimum price of 500k"],"reason":"results","expected":{"hard":{"status":"Active","baths":2.5,"minPrice":500000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"ambiguous-01","category":"ambiguous","turns":["Show me something nice"],"reason":"ambiguous"}
+{"id":"ambiguous-02","category":"ambiguous","turns":["I need a bigger place"],"reason":"ambiguous"}
+{"id":"ambiguous-03","category":"ambiguous","turns":["Can we find anything close to me?"],"reason":"ambiguous"}
+{"id":"ambiguous-04","category":"ambiguous","turns":["Find a cheap house"],"reason":"ambiguous"}
+{"id":"ambiguous-05","category":"ambiguous","turns":["What can I afford?"],"reason":"ambiguous"}
+{"id":"ambiguous-06","category":"ambiguous","turns":["Same as last time please"],"reason":"ambiguous"}
+{"id":"ambiguous-07","category":"ambiguous","turns":["A little less expensive than that"],"reason":"ambiguous"}
+{"id":"ambiguous-08","category":"ambiguous","turns":["How about a reasonable price for a condo?"],"reason":"ambiguous"}
+{"id":"ambiguous-09","category":"ambiguous","turns":["Find something near me under 500k"],"reason":"ambiguous"}
+{"id":"ambiguous-10","category":"ambiguous","turns":["Anywhere in Detroit or Troy"],"reason":"ambiguous"}
+{"id":"ambiguous-11","category":"ambiguous","turns":["A few bedrooms near downtown"],"reason":"location"}
+{"id":"ambiguous-12","category":"ambiguous","turns":["Look around Grand Rapids"],"reason":"location"}
+{"id":"ambiguous-13","category":"ambiguous","turns":["A house near Novi within driving distance"],"reason":"location"}
+{"id":"ambiguous-14","category":"ambiguous","turns":["I want something similar with a garage"],"reason":"ambiguous"}
+{"id":"ambiguous-15","category":"ambiguous","turns":["Can I get that for 25000 cheaper?"],"reason":"missing_budget"}
+{"id":"ambiguous-16","category":"ambiguous","turns":["Which one has more space?"],"reason":"ambiguous"}
+{"id":"ambiguous-17","category":"ambiguous","turns":["Budget TBD, just something affordable"],"reason":"ambiguous"}
+{"id":"ambiguous-18","category":"ambiguous","turns":["Not too old and not too small"],"reason":"ambiguous"}
+{"id":"ambiguous-19","category":"ambiguous","turns":["Somewhere quiet with a view"],"reason":"ambiguous"}
+{"id":"ambiguous-20","category":"ambiguous","turns":["How about the other city instead?"],"reason":"ambiguous"}
+{"id":"ambiguous-21","category":"ambiguous","turns":["Decent sized yard and an okay price"],"reason":"ambiguous"}
+{"id":"ambiguous-22","category":"ambiguous","turns":["A house in either Flint or Lansing"],"reason":"ambiguous"}
+{"id":"ambiguous-23","category":"ambiguous","turns":["Need it closer to the office"],"reason":"ambiguous"}
+{"id":"ambiguous-24","category":"ambiguous","turns":["Yes, do that"],"reason":"ambiguous"}
+{"id":"ambiguous-25","category":"ambiguous","turns":["Any listings at all?"],"reason":"ambiguous"}
+{"id":"invalid-01","category":"invalid","turns":["Between $600000 and $250000 please"],"reason":"contradiction"}
+{"id":"invalid-02","category":"invalid","turns":["Above $800k and below 700k in Troy"],"reason":"contradiction"}
+{"id":"invalid-03","category":"invalid","turns":["Over $400,000 but at most $400,000"],"reason":"contradiction"}
+{"id":"invalid-04","category":"invalid","turns":["At least $350k, under $320k for a house"],"reason":"contradiction"}
+{"id":"invalid-05","category":"invalid","turns":["Price from 220000 to 110000"],"reason":"contradiction"}
+{"id":"invalid-06","category":"invalid","turns":["Below 250k but minimum price of 260k"],"reason":"contradiction"}
+{"id":"invalid-07","category":"invalid","turns":["No more than $180000 and above $200000"],"reason":"contradiction"}
+{"id":"invalid-08","category":"invalid","turns":["A condo, but exclude condos"],"reason":"contradiction"}
+{"id":"invalid-09","category":"invalid","turns":["Houses only and no houses"],"reason":"contradiction"}
+{"id":"invalid-10","category":"invalid","turns":["Built after 2020 and before 2000"],"reason":"contradiction"}
+{"id":"invalid-11","category":"invalid","turns":["Over 3000 sqft and under 1200 sqft"],"reason":"contradiction"}
+{"id":"invalid-12","category":"invalid","turns":["With a garage and without a garage"],"reason":"contradiction"}
+{"id":"invalid-13","category":"invalid","turns":["Show properties with negative bedrooms"],"reason":"ambiguous"}
+{"id":"invalid-14","category":"invalid","turns":["A -$200000 budget"],"reason":"ambiguous"}
+{"id":"invalid-15","category":"invalid","turns":["A 2.5 bedroom house"],"reason":"ambiguous"}
+{"id":"invalid-16","category":"invalid","turns":["Listings in Atlantis"],"reason":"location"}
+{"id":"invalid-17","category":"invalid","turns":["Show ZIP 99999"],"reason":"location"}
+{"id":"invalid-18","category":"invalid","turns":["Homes in Seattle under $600,000"],"reason":"location"}
+{"id":"invalid-19","category":"invalid","turns":["Detroit in ZIP 48103"],"reason":"location"}
+{"id":"invalid-20","category":"invalid","turns":["An Ann Arbor home in 48503"],"reason":"location"}
+{"id":"preference-01","category":"preference","turns":["Show the newest condos in Lansing"],"reason":"results","expected":{"hard":{"city":"Lansing","propertyType":"Condo"},"prefer":["newer"],"preferCity":null,"unverified":[]}}
+{"id":"preference-02","category":"preference","turns":["Cheapest 3 bedroom properties in Detroit"],"reason":"results","expected":{"hard":{"beds":3,"city":"Detroit"},"prefer":["cheaper"],"preferCity":null,"unverified":[]}}
+{"id":"preference-03","category":"preference","turns":["Largest townhouses under 650k"],"reason":"results","expected":{"hard":{"propertyType":"Townhouse","maxPrice":649999},"prefer":["larger"],"preferCity":null,"unverified":[]}}
+{"id":"preference-04","category":"preference","turns":["Favor a garage on my two-bedroom condo"],"reason":"results","expected":{"hard":{"propertyType":"Condo","beds":2},"prefer":["garage"],"preferCity":null,"unverified":[]}}
+{"id":"preference-05","category":"preference","turns":["At least 2.5 bathrooms, prefer newer construction"],"reason":"results","expected":{"hard":{"baths":2.5},"prefer":["newer"],"preferCity":null,"unverified":[]}}
+{"id":"preference-06","category":"preference","turns":["Grand Rapids houses with a large lot"],"reason":"results","expected":{"hard":{"city":"Grand Rapids","propertyType":"House"},"prefer":["lot"],"preferCity":null,"unverified":[]}}
+{"id":"preference-07","category":"preference","turns":["Garage preferred for places under 330k"],"reason":"results","expected":{"hard":{"maxPrice":329999},"prefer":["garage"],"preferCity":null,"unverified":[]}}
+{"id":"preference-08","category":"preference","turns":["In Dearborn prioritize larger homes over $225000"],"reason":"results","expected":{"hard":{"city":"Dearborn","minPrice":225001},"prefer":["larger"],"preferCity":null,"unverified":[]}}
+{"id":"preference-09","category":"preference","turns":["I want the least expensive house in Novi"],"reason":"results","expected":{"hard":{"city":"Novi","propertyType":"House"},"prefer":["cheaper"],"preferCity":null,"unverified":[]}}
+{"id":"preference-10","category":"preference","turns":["Four beds, ideally in Kalamazoo"],"reason":"results","expected":{"hard":{"beds":4},"prefer":[],"preferCity":"Kalamazoo","unverified":[]}}
+{"id":"preference-11","category":"preference","turns":["Look for a townhouse preferably near Troy"],"reason":"results","expected":{"hard":{"propertyType":"Townhouse"},"prefer":[],"preferCity":"Troy","unverified":["distance"]}}
+{"id":"preference-12","category":"preference","turns":["Active houses with a big backyard"],"reason":"results","expected":{"hard":{"status":"Active","propertyType":"House"},"prefer":["lot"],"preferCity":null,"unverified":["backyard"]}}
+{"id":"preference-13","category":"preference","turns":["I want newer condos with 1.5 baths"],"reason":"results","expected":{"hard":{"propertyType":"Condo","baths":1.5},"prefer":["newer"],"preferCity":null,"unverified":[]}}
+{"id":"preference-14","category":"preference","turns":["Two bedrooms, prioritize a garage then newer homes"],"reason":"results","expected":{"hard":{"beds":2},"prefer":["garage","newer"],"preferCity":null,"unverified":[]}}
+{"id":"preference-15","category":"preference","turns":["In 48201 show the largest houses with 2 baths"],"reason":"results","expected":{"hard":{"zipcode":"48201","propertyType":"House","baths":2},"prefer":["larger"],"preferCity":null,"unverified":[]}}
+{"id":"preference-16","category":"preference","turns":["Prefer more land in Ann Arbor, under $950k"],"reason":"results","expected":{"hard":{"city":"Ann Arbor","maxPrice":949999},"prefer":["lot"],"preferCity":null,"unverified":[]}}
+{"id":"preference-17","category":"preference","turns":["Show lowest price first for 1800 sqft or more"],"reason":"results","expected":{"hard":{"minSqft":1800},"prefer":["cheaper"],"preferCity":null,"unverified":[]}}
+{"id":"preference-18","category":"preference","turns":["A garage is a plus in Flint, at least 3 beds"],"reason":"results","expected":{"hard":{"city":"Flint","beds":3},"prefer":["garage"],"preferCity":null,"unverified":[]}}
+{"id":"preference-19","category":"preference","turns":["Favor newer homes, then larger, in Ypsilanti"],"reason":"results","expected":{"hard":{"city":"Ypsilanti"},"prefer":["newer","larger"],"preferCity":null,"unverified":[]}}
+{"id":"preference-20","category":"preference","turns":["A spacious home built since 1975 in 49503"],"reason":"results","expected":{"hard":{"minYear":1975,"zipcode":"49503"},"prefer":["larger"],"preferCity":null,"unverified":[]}}
+{"id":"preference-21","category":"preference","turns":["In Troy I want 3 beds and a big yard"],"reason":"results","expected":{"hard":{"city":"Troy","beds":3},"prefer":["lot"],"preferCity":null,"unverified":["backyard"]}}
+{"id":"preference-22","category":"preference","turns":["Prioritize newer construction with no condos"],"reason":"results","expected":{"hard":{"excludeType":"Condo"},"prefer":["newer"],"preferCity":null,"unverified":[]}}
+{"id":"preference-23","category":"preference","turns":["Cheapest first, break ties by newer year in Detroit"],"reason":"results","expected":{"hard":{"city":"Detroit"},"prefer":["cheaper","newer"],"preferCity":null,"unverified":[]}}
+{"id":"preference-24","category":"preference","turns":["More land is better for houses over 275k"],"reason":"results","expected":{"hard":{"propertyType":"House","minPrice":275001},"prefer":["lot"],"preferCity":null,"unverified":[]}}
+{"id":"preference-25","category":"preference","turns":["At most $500000, preferably in Novi, garage preferred"],"reason":"results","expected":{"hard":{"maxPrice":500000},"prefer":["garage"],"preferCity":"Novi","unverified":[]}}
+{"id":"zero-01","category":"zero","turns":["Show a condo under $5000"],"reason":"empty","expected":{"hard":{"propertyType":"Condo","maxPrice":4999},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-02","category":"zero","turns":["Need 12 bedrooms in Troy"],"reason":"empty","expected":{"hard":{"beds":12,"city":"Troy"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-03","category":"zero","turns":["I want 20 bathrooms"],"reason":"empty","expected":{"hard":{"baths":20},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-04","category":"zero","turns":["At least 15000 square feet in Lansing"],"reason":"empty","expected":{"hard":{"minSqft":15000,"city":"Lansing"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-05","category":"zero","turns":["Grand Rapids properties built after 2030"],"reason":"empty","expected":{"hard":{"city":"Grand Rapids","minYear":2031},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-06","category":"zero","turns":["Find houses built before 1750"],"reason":"empty","expected":{"hard":{"propertyType":"House","maxYear":1749},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-07","category":"zero","turns":["Detroit homes over $10m"],"reason":"empty","expected":{"hard":{"city":"Detroit","minPrice":10000001},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-08","category":"zero","turns":["Anything below 100 sq ft in Ann Arbor"],"reason":"empty","expected":{"hard":{"city":"Ann Arbor","maxSqft":99},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-09","category":"zero","turns":["A 9 bed townhouse"],"reason":"empty","expected":{"hard":{"beds":9,"propertyType":"Townhouse"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-10","category":"zero","turns":["Novi listings up to $1"],"reason":"empty","expected":{"hard":{"city":"Novi","maxPrice":1},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-11","category":"zero","turns":["At least 8 baths with garage"],"reason":"empty","expected":{"hard":{"baths":8,"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-12","category":"zero","turns":["Closed listings above 5 million dollars"],"reason":"empty","expected":{"hard":{"status":"Closed","minPrice":5000001},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-13","category":"zero","turns":["Under $12000 for a house in Dearborn"],"reason":"empty","expected":{"hard":{"maxPrice":11999,"propertyType":"House","city":"Dearborn"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-14","category":"zero","turns":["Active properties built before 1800"],"reason":"empty","expected":{"hard":{"status":"Active","maxYear":1799},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-15","category":"zero","turns":["Houses above $9,000,000 with 2 baths"],"reason":"empty","expected":{"hard":{"propertyType":"House","minPrice":9000001,"baths":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-16","category":"zero","turns":["8000 sqft minimum in Flint"],"reason":"empty","expected":{"hard":{"minSqft":8000,"city":"Flint"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-17","category":"zero","turns":["Ten bedrooms without a garage"],"reason":"empty","expected":{"hard":{"beds":10,"garage":false},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-18","category":"zero","turns":["ZIP 48197 built since 2040"],"reason":"empty","expected":{"hard":{"zipcode":"48197","minYear":2040},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-19","category":"zero","turns":["At most 300 sqft and 5 bedrooms"],"reason":"empty","expected":{"hard":{"maxSqft":300,"beds":5},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"zero-20","category":"zero","turns":["Pending between $500 and $1500"],"reason":"empty","expected":{"hard":{"status":"Pending","minPrice":500,"maxPrice":1500},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-01","category":"turn","turns":["In Flint below 230k","Now make it three beds"],"prior":{"hard":{"city":"Flint","maxPrice":229999},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"city":"Flint","maxPrice":229999,"beds":3},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-02","category":"turn","turns":["Condos in Novi","Only active ones"],"prior":{"hard":{"propertyType":"Condo","city":"Novi"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"propertyType":"Condo","city":"Novi","status":"Active"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-03","category":"turn","turns":["At least 2 baths in Kalamazoo","With a garage too"],"prior":{"hard":{"baths":2,"city":"Kalamazoo"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"baths":2,"city":"Kalamazoo","garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-04","category":"turn","turns":["Houses up to $450k","Raise my budget to 520k"],"prior":{"hard":{"propertyType":"House","maxPrice":450000},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"propertyType":"House","maxPrice":520000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-05","category":"turn","turns":["Detroit townhouses","In Lansing instead"],"prior":{"hard":{"city":"Detroit","propertyType":"Townhouse"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"city":"Lansing","propertyType":"Townhouse"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-06","category":"turn","turns":["Three bedrooms, 2 baths","Change that to four bedrooms"],"prior":{"hard":{"beds":3,"baths":2},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"beds":4,"baths":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-07","category":"turn","turns":["Homes in Troy with garages","Drop the garage requirement"],"prior":{"hard":{"city":"Troy","garage":true},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"city":"Troy"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-08","category":"turn","turns":["I need 1700 sqft and a garage","Make it 2100 sqft"],"prior":{"hard":{"minSqft":1700,"garage":true},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"minSqft":2100,"garage":true},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-09","category":"turn","turns":["Budget of 380k in Grand Rapids","Try 20k cheaper"],"prior":{"hard":{"maxPrice":380000,"city":"Grand Rapids"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"maxPrice":360000,"city":"Grand Rapids"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-10","category":"turn","turns":["Two bedrooms under $400k","Prioritize newer homes"],"prior":{"hard":{"beds":2,"maxPrice":399999},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"beds":2,"maxPrice":399999},"prefer":["newer"],"preferCity":null,"unverified":[]}}
+{"id":"turn-11","category":"turn","turns":["Houses in Dearborn built since 1960","Only built after 1980"],"prior":{"hard":{"propertyType":"House","city":"Dearborn","minYear":1960},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"propertyType":"House","city":"Dearborn","minYear":1981},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-12","category":"turn","turns":["I want 2.5 baths","Exclude townhouses"],"prior":{"hard":{"baths":2.5},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"baths":2.5,"excludeType":"Townhouse"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-13","category":"turn","turns":["Find condos in 48103","Add a two bedroom minimum"],"prior":{"hard":{"propertyType":"Condo","zipcode":"48103"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"propertyType":"Condo","zipcode":"48103","beds":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-14","category":"turn","turns":["Active in Ypsilanti","Show pending instead"],"prior":{"hard":{"city":"Ypsilanti","status":"Active"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"city":"Ypsilanti","status":"Pending"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-15","category":"turn","turns":["Between 200k and 600k","Remove the minimum price"],"prior":{"hard":{"minPrice":200000,"maxPrice":600000},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"maxPrice":600000},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-16","category":"turn","turns":["At most 450k with four beds","Limit it to Detroit"],"prior":{"hard":{"maxPrice":450000,"beds":4},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"maxPrice":450000,"beds":4,"city":"Detroit"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-17","category":"turn","turns":["Ann Arbor, prefer larger homes","Under 750k please"],"prior":{"hard":{"city":"Ann Arbor"},"prefer":["larger"],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"city":"Ann Arbor","maxPrice":749999},"prefer":["larger"],"preferCity":null,"unverified":[]}}
+{"id":"turn-18","category":"turn","turns":["I want a house in Novi","Switch to condos"],"prior":{"hard":{"city":"Novi","propertyType":"House"},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"city":"Novi","propertyType":"Condo"},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"turn-19","category":"turn","turns":["Active houses under $800k","Show the cheapest first"],"prior":{"hard":{"status":"Active","propertyType":"House","maxPrice":799999},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"status":"Active","propertyType":"House","maxPrice":799999},"prefer":["cheaper"],"preferCity":null,"unverified":[]}}
+{"id":"turn-20","category":"turn","turns":["Garage and 2 beds","Add at least two bathrooms"],"prior":{"hard":{"garage":true,"beds":2},"prefer":[],"preferCity":null,"unverified":[]},"reason":"results","expected":{"hard":{"garage":true,"beds":2,"baths":2},"prefer":[],"preferCity":null,"unverified":[]}}
+{"id":"unsupported-01","category":"unsupported","turns":["What is my mortgage payment?"],"reason":"unsupported"}
+{"id":"unsupported-02","category":"unsupported","turns":["Book a viewing tomorrow"],"reason":"unsupported"}
+{"id":"unsupported-03","category":"unsupported","turns":["A pool is required in Detroit"],"reason":"unsupported"}
+{"id":"unsupported-04","category":"unsupported","turns":["Find a home by religion"],"reason":"unsupported"}
+{"id":"unsupported-05","category":"unsupported","turns":["Only neighborhoods without children"],"reason":"unsupported"}
+{"id":"unsupported-06","category":"unsupported","turns":["Which area has the lowest crime?"],"reason":"unsupported"}
+{"id":"unsupported-07","category":"unsupported","turns":["Show me rentals with an elevator"],"reason":"unsupported"}
+{"id":"unsupported-08","category":"unsupported","turns":["Find waterfront property in Michigan"],"reason":"unsupported"}
+{"id":"unsupported-09","category":"unsupported","turns":["Tell me the weather in Troy"],"reason":"unsupported"}
+{"id":"unsupported-10","category":"unsupported","turns":["Give me school ratings for each listing"],"reason":"unsupported"}
