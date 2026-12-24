@@ -82,8 +82,10 @@ class Details(Strict):
     id: str = Field(pattern=r"^SYN\d{6}$", description="Explicit synthetic listing ID")
 
 
-class Empty(Strict):
-    pass
+class InventoryRequest(Strict):
+    continue_search: bool = Field(
+        False, description="Set only to consult inventory before planning a search."
+    )
 
 
 class Clarification(Strict):
@@ -93,7 +95,7 @@ class Clarification(Strict):
 TOOLS = {
     "search_properties": Search,
     "get_property_details": Details,
-    "get_available_filters": Empty,
+    "get_available_filters": InventoryRequest,
     "clarify": Clarification,
 }
 

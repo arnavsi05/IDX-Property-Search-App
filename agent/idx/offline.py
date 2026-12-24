@@ -101,19 +101,20 @@ def parse(text: str, state: State, inventory: dict):
     for key, noun in (("beds", "bed(?:room)?s?|br"), ("baths", "bath(?:room)?s?|ba")):
         if m := re.search(r"(\d+(?:\.\d+)?)\+?[- ]?(?:" + noun + r")\b", s):
             hard[key] = float(m[1]) if key == "baths" else int(m[1])
-    if m := re.search(
-        r"(under|below|over|above|at most|up to|at least)?\s*(\d+)\+?\s*(?:sq\.?\s*(?:ft|feet)|sqft|square feet)",
+    while m := re.search(
+        r"(under|below|less than|over|above|at most|up to|at least)?\s*(\d+)\+?\s*(?:sq\.?\s*(?:ft|feet)|sqft|square feet)",
         s,
     ):
-        upper = m[1] in ("under", "below", "at most", "up to")
+        upper = m[1] in ("under", "below", "less than", "at most", "up to")
         hard["maxSqft" if upper else "minSqft"] = int(m[2]) + {
             "under": -1,
             "below": -1,
+            "less than": -1,
             "over": 1,
             "above": 1,
         }.get(m[1], 0)
         s = s[: m.start()] + " " + s[m.end() :]
-    if m := re.search(
+    while m := re.search(
         r"(after|since|before|built in|built from|newer than|older than|built no earlier than) (\d{4})\b",
         s,
     ):

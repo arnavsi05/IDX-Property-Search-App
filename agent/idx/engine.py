@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from .backend import ToolFailure
 from .policy import BLOCKED, NeedsInput, merge
 from .provider import VERSION
-from .schema import TOOLS, Call, Clarification, Details, Empty, State
+from .schema import TOOLS, Call, Clarification, Details, InventoryRequest, State
 from .verify import rank, verify
 
 MESSAGES = {
@@ -141,10 +141,13 @@ class Engine:
                 continue
             if isinstance(args, Clarification):
                 return answer(args.reason)
-            if isinstance(args, Empty):
+            if isinstance(args, InventoryRequest):
                 data = await self.backend.get("/filters", {}, stats)
                 if data != self.inventory:
                     raise ToolFailure("inventory_changed")
+                if args.continue_search:
+                    feedback = {"observation": data, "next": "search_properties or clarify"}
+                    continue
                 return answer("filters", filters=data)
             if isinstance(args, Details):
                 row = await self.backend.get("/" + args.id, {}, stats)
