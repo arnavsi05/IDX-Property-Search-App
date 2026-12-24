@@ -53,6 +53,7 @@ function seedDatabase(db, size = 53000) {
   db.exec("COMMIT");
 }
 if (require.main === module) {
+  require("node:fs").mkdirSync(require("node:path").dirname(filename), { recursive: true });
   const db = new DatabaseSync(filename);
   seedDatabase(db);
   db.close();
